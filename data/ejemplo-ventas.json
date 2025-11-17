@@ -1,0 +1,130 @@
+{
+  "dashboard": {
+    "title": "Dashboard de Ventas Empresarial",
+    "description": "Dashboard completo con métricas de ventas, análisis de tendencias y KPIs",
+    "elements": [
+      {
+        "id": "chart_001",
+        "type": "chart",
+        "chartType": "line",
+        "title": "Evolución de Ventas Mensuales",
+        "data": [
+          ["Mes", "Ventas 2024", "Ventas 2023"],
+          ["Enero", 85000, 72000],
+          ["Febrero", 92000, 78000],
+          ["Marzo", 105000, 88000],
+          ["Abril", 118000, 95000],
+          ["Mayo", 125000, 102000],
+          ["Junio", 132000, 108000],
+          ["Julio", 140000, 115000],
+          ["Agosto", 138000, 112000],
+          ["Septiembre", 145000, 118000],
+          ["Octubre", 155000, 125000],
+          ["Noviembre", 162000, 132000],
+          ["Diciembre", 175000, 142000]
+        ],
+        "config": {
+          "colors": ["#3b82f6", "#10b981"],
+          "legend": { "position": "bottom" },
+          "titleTextStyle": { "fontSize": 16, "bold": true }
+        }
+      },
+      {
+        "id": "metric_001",
+        "type": "metric",
+        "title": "Ventas Totales 2024",
+        "value": "1,450,000",
+        "unit": "€",
+        "color": "#10b981",
+        "icon": "fas fa-chart-line",
+        "description": "Incremento del 18% vs 2023"
+      },
+      {
+        "id": "metric_002",
+        "type": "metric",
+        "title": "Clientes Nuevos",
+        "value": "2,847",
+        "unit": "",
+        "color": "#3b82f6",
+        "icon": "fas fa-users",
+        "description": "Crecimiento mensual: +12%"
+      },
+      {
+        "id": "chart_002",
+        "type": "chart",
+        "chartType": "pie",
+        "title": "Distribución de Ventas por Región",
+        "data": [
+          ["Región", "Ventas"],
+          ["Norte", 425000],
+          ["Sur", 380000],
+          ["Este", 345000],
+          ["Oeste", 300000]
+        ],
+        "config": {
+          "colors": ["#3b82f6", "#10b981", "#f59e0b", "#ef4444"],
+          "legend": { "position": "right" }
+        }
+      },
+      {
+        "id": "table_001",
+        "type": "table",
+        "title": "Top 10 Productos Más Vendidos",
+        "data": [
+          ["Ranking", "Producto", "Unidades", "Revenue", "Margen %"],
+          ["1", "Smartphone Pro X", "1,245", "€249,000", "28%"],
+          ["2", "Laptop Ultra 15\"", "892", "€178,400", "35%"],
+          ["3", "Auriculares BT Premium", "2,156", "€107,800", "42%"],
+          ["4", "Tablet Business 12\"", "634", "€95,100", "31%"],
+          ["5", "Monitor 4K 27\"", "567", "€85,050", "25%"],
+          ["6", "Smartwatch Fitness", "1,834", "€73,360", "38%"],
+          ["7", "Teclado Mecánico RGB", "1,123", "€44,920", "45%"],
+          ["8", "Cámara Mirrorless", "289", "€43,350", "32%"],
+          ["9", "Router WiFi 6", "756", "€37,800", "40%"],
+          ["10", "Power Bank 20000mAh", "1,567", "€31,340", "35%"]
+        ]
+      },
+      {
+        "id": "metric_003",
+        "type": "metric",
+        "title": "Tasa de Conversión",
+        "value": "3.8",
+        "unit": "%",
+        "color": "#f59e0b",
+        "icon": "fas fa-percentage",
+        "description": "+0.5% vs mes anterior"
+      },
+      {
+        "id": "chart_003",
+        "type": "chart",
+        "chartType": "column",
+        "title": "Ventas por Categoría",
+        "data": [
+          ["Categoría", "Ventas Q1", "Ventas Q2", "Ventas Q3", "Ventas Q4"],
+          ["Electrónicos", 285000, 312000, 334000, 358000],
+          ["Informática", 198000, 215000, 231000, 248000],
+          ["Accesorios", 156000, 172000, 189000, 203000],
+          ["Gaming", 124000, 138000, 152000, 167000]
+        ],
+        "config": {
+          "colors": ["#3b82f6", "#10b981", "#f59e0b", "#ef4444"],
+          "legend": { "position": "bottom" }
+        }
+      },
+      {
+        "id": "text_001",
+        "type": "text",
+        "title": "Resumen Ejecutivo Q4 2024",
+        "content": "El último trimestre ha mostrado un crecimiento sostenido del 12% respecto al Q3. Los productos de electrónica lideran las ventas con un 35% del total, seguidos por informática (28%). La expansión en el mercado gaming representa una oportunidad de crecimiento del 15% para el próximo año.",
+        "textType": "description"
+      },
+      {
+        "id": "image_001",
+        "type": "image",
+        "title": "Oficinas Centrales",
+        "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=200&fit=crop",
+        "alt": "Oficinas centrales de la empresa"
+      }
+    ]
+  }
+}

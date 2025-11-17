@@ -1,0 +1,170 @@
+{
+  "dashboard": {
+    "title": "Dashboard Financiero Corporativo",
+    "description": "Dashboard completo para análisis financiero, P&L y KPIs financieros",
+    "elements": [
+      {
+        "id": "chart_001",
+        "type": "chart",
+        "chartType": "line",
+        "title": "Ingresos vs Gastos vs Beneficio Neto",
+        "data": [
+          ["Mes", "Ingresos", "Gastos", "Beneficio"],
+          ["Enero", 450000, 280000, 170000],
+          ["Febrero", 485000, 295000, 190000],
+          ["Marzo", 520000, 310000, 210000],
+          ["Abril", 565000, 325000, 240000],
+          ["Mayo", 610000, 340000, 270000],
+          ["Junio", 645000, 355000, 290000],
+          ["Julio", 680000, 370000, 310000],
+          ["Agosto", 715000, 385000, 330000],
+          ["Septiembre", 750000, 400000, 350000],
+          ["Octubre", 785000, 415000, 370000],
+          ["Noviembre", 820000, 430000, 390000],
+          ["Diciembre", 875000, 450000, 425000]
+        ],
+        "config": {
+          "colors": ["#10b981", "#ef4444", "#3b82f6"],
+          "legend": { "position": "bottom" },
+          "series": {
+            "0": { "targetAxisIndex": 0 },
+            "1": { "targetAxisIndex": 0 },
+            "2": { "targetAxisIndex": 1 }
+          },
+          "vAxes": {
+            "0": { "title": "Euros (€)" },
+            "1": { "title": "Beneficio (€)" }
+          }
+        }
+      },
+      {
+        "id": "metric_001",
+        "type": "metric",
+        "title": "Beneficio Neto Total",
+        "value": "3,845,000",
+        "unit": "€",
+        "color": "#10b981",
+        "icon": "fas fa-chart-line",
+        "description": "ROI: 22.8%"
+      },
+      {
+        "id": "metric_002",
+        "type": "metric",
+        "title": "Margen Bruto",
+        "value": "38.5",
+        "unit": "%",
+        "color": "#3b82f6",
+        "icon": "fas fa-percentage",
+        "description": "+2.1% vs año anterior"
+      },
+      {
+        "id": "chart_002",
+        "type": "chart",
+        "chartType": "pie",
+        "title": "Distribución de Gastos Operativos",
+        "data": [
+          ["Categoría", "Monto"],
+          ["Personal", "1,250,000"],
+          ["Marketing", "890,000"],
+          ["Tecnología", "675,000"],
+          ["Oficinas", "450,000"],
+          ["Viajes", "320,000"],
+          ["Otros", "415,000"]
+        ],
+        "config": {
+          "colors": ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4"],
+          "legend": { "position": "bottom" }
+        }
+      },
+      {
+        "id": "metric_003",
+        "type": "metric",
+        "title": "Flujo de Caja",
+        "value": "425,000",
+        "unit": "€/mes",
+        "color": "#06b6d4",
+        "icon": "fas fa-water",
+        "description": "Tendencia positiva"
+      },
+      {
+        "id": "table_001",
+        "type": "table",
+        "title": "Estado de Resultados (P&L)",
+        "data": [
+          ["Concepto", "Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024", "Total"],
+          ["Ingresos", "1,455,000", "1,830,000", "2,145,000", "2,480,000", "7,910,000"],
+          ["COGS", "-895,000", "-1,115,000", "-1,315,000", "-1,525,000", "-4,850,000"],
+          ["Beneficio Bruto", "560,000", "715,000", "830,000", "955,000", "3,060,000"],
+          ["Gastos Operativos", "-345,000", "-425,000", "-485,000", "-545,000", "-1,800,000"],
+          ["EBITDA", "215,000", "290,000", "345,000", "410,000", "1,260,000"],
+          ["Depreciación", "-45,000", "-48,000", "-52,000", "-55,000", "-200,000"],
+          ["Beneficio Neto", "170,000", "242,000", "293,000", "355,000", "1,060,000"]
+        ]
+      },
+      {
+        "id": "chart_003",
+        "type": "chart",
+        "chartType": "gauge",
+        "title": "ROI por División",
+        "data": [
+          ["División", "ROI %"],
+          ["División A", 28],
+          ["División B", 35],
+          ["División C", 22]
+        ],
+        "config": {
+          "max": 40,
+          "min": 0,
+          "colors": ["#ef4444", "#f59e0b", "#10b981"],
+          "greenFrom": 25,
+          "greenTo": 40,
+          "yellowFrom": 15,
+          "yellowTo": 25,
+          "redFrom": 0,
+          "redTo": 15
+        }
+      },
+      {
+        "id": "metric_004",
+        "type": "metric",
+        "title": "Ratio Deuda/Patrimonio",
+        "value": "0.45",
+        "unit": "",
+        "color": "#f59e0b",
+        "icon": "fas fa-balance-scale",
+        "description": "Nivel saludable"
+      },
+      {
+        "id": "chart_004",
+        "type": "chart",
+        "chartType": "column",
+        "title": "Evolución Trimestral por División",
+        "data": [
+          ["División", "Q1", "Q2", "Q3", "Q4"],
+          ["Ventas", 580000, 720000, 850000, 980000],
+          ["Servicios", 420000, 485000, 565000, 645000],
+          ["Consultoría", 315000, 380000, 445000, 520000],
+          ["Licencias", 140000, 245000, 285000, 335000]
+        ],
+        "config": {
+          "colors": ["#3b82f6", "#10b981", "#f59e0b", "#ef4444"],
+          "legend": { "position": "bottom" }
+        }
+      },
+      {
+        "id": "text_001",
+        "type": "text",
+        "title": "Resumen Financiero Q4 2024",
+        "content": "El año 2024 ha sido exitoso con un crecimiento del 18% en ingresos y un margen neto del 13.4%. La división de servicios mostró el mayor crecimiento (+28%), mientras que las licencias de software se consolidaron como la línea de mayor margen (65%). Se proyecta un crecimiento sostenible del 12-15% para 2025.",
+        "textType": "description"
+      },
+      {
+        "id": "image_001",
+        "type": "image",
+        "title": "Edificio Corporativo",
+        "url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=200&fit=crop",
+        "alt": "Sede central de la corporación"
+      }
+    ]
+  }
+}

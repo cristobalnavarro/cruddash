@@ -1,0 +1,152 @@
+{
+  "dashboard": {
+    "title": "Dashboard de Analytics y Métricas Web",
+    "description": "Dashboard completo para análisis de tráfico web, conversiones y engagement",
+    "elements": [
+      {
+        "id": "chart_001",
+        "type": "chart",
+        "chartType": "area",
+        "title": "Usuarios Activos Diarios",
+        "data": [
+          ["Fecha", "Usuarios"],
+          ["2024-01-01", 1240],
+          ["2024-01-02", 1350],
+          ["2024-01-03", 1180],
+          ["2024-01-04", 1420],
+          ["2024-01-05", 1560],
+          ["2024-01-06", 1890],
+          ["2024-01-07", 2100],
+          ["2024-01-08", 2250],
+          ["2024-01-09", 2180],
+          ["2024-01-10", 2340],
+          ["2024-01-11", 2450],
+          ["2024-01-12", 2670],
+          ["2024-01-13", 2890],
+          ["2024-01-14", 3120]
+        ],
+        "config": {
+          "colors": ["#8b5cf6"],
+          "legend": { "position": "bottom" },
+          "titleTextStyle": { "fontSize": 16, "bold": true },
+          "backgroundColor": "transparent"
+        }
+      },
+      {
+        "id": "metric_001",
+        "type": "metric",
+        "title": "Usuarios Activos",
+        "value": "28,547",
+        "unit": "",
+        "color": "#8b5cf6",
+        "icon": "fas fa-users",
+        "description": "+15.3% vs mes anterior"
+      },
+      {
+        "id": "metric_002",
+        "type": "metric",
+        "title": "Tasa de Conversión",
+        "value": "4.2",
+        "unit": "%",
+        "color": "#10b981",
+        "icon": "fas fa-chart-line",
+        "description": "Objetivo: 3.5% ✓"
+      },
+      {
+        "id": "chart_002",
+        "type": "chart",
+        "chartType": "pie",
+        "title": "Fuentes de Tráfico",
+        "data": [
+          ["Fuente", "Visitas"],
+          ["Búsqueda Orgánica", 45200],
+          ["Tráfico Directo", 32100],
+          ["Redes Sociales", 28400],
+          ["Email Marketing", 15300],
+          ["Publicidad Pagada", 12600],
+          ["Referencias", 8900]
+        ],
+        "config": {
+          "colors": ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4"],
+          "legend": { "position": "bottom" }
+        }
+      },
+      {
+        "id": "chart_003",
+        "type": "chart",
+        "chartType": "line",
+        "title": "Engagement Rate por Página",
+        "data": [
+          ["Página", "Engagement"],
+          ["Home", 68],
+          ["Productos", 72],
+          ["Blog", 85],
+          ["Contacto", 45],
+          ["Precios", 58],
+          ["Sobre Nosotros", 52]
+        ],
+        "config": {
+          "colors": ["#06b6d4"],
+          "legend": { "position": "none" },
+          "vAxis": { "maxValue": 100, "title": "Engagement %" }
+        }
+      },
+      {
+        "id": "table_001",
+        "type": "table",
+        "title": "Páginas Más Visitadas",
+        "data": [
+          ["Página", "Visitas", "Tiempo Promedio", "Tasa de Rebote"],
+          ["/home", "45,230", "2:34", "32%"],
+          ["/productos", "38,120", "3:45", "28%"],
+          ["/blog", "29,840", "4:12", "25%"],
+          ["/contacto", "18,560", "1:23", "45%"],
+          ["/precios", "15,920", "2:56", "38%"],
+          ["/sobre-nosotros", "12,340", "2:12", "42%"]
+        ]
+      },
+      {
+        "id": "metric_003",
+        "type": "metric",
+        "title": "Tiempo Promedio en Sitio",
+        "value": "3:24",
+        "unit": "min",
+        "color": "#f59e0b",
+        "icon": "fas fa-clock",
+        "description": "+18 segundos vs mes anterior"
+      },
+      {
+        "id": "chart_004",
+        "type": "chart",
+        "chartType": "scatter",
+        "title": "Conversión vs Tiempo en Página",
+        "data": [
+          ["Tiempo (min)", "Conversión %", "Grupo"],
+          [1.2, 2.1, "Desktop"],
+          [1.8, 3.2, "Desktop"],
+          [2.4, 4.1, "Desktop"],
+          [3.0, 5.8, "Desktop"],
+          [3.6, 6.9, "Desktop"],
+          [4.2, 8.2, "Desktop"],
+          [0.9, 1.5, "Mobile"],
+          [1.4, 2.8, "Mobile"],
+          [2.1, 4.2, "Mobile"],
+          [2.8, 5.5, "Mobile"],
+          [3.4, 6.8, "Mobile"],
+          [4.0, 7.9, "Mobile"]
+        ],
+        "config": {
+          "colors": ["#3b82f6", "#ef4444"],
+          "legend": { "position": "bottom" }
+        }
+      },
+      {
+        "id": "text_001",
+        "type": "text",
+        "title": "Análisis de Rendimiento",
+        "content": "El análisis del último mes muestra un crecimiento sostenido en usuarios activos (+15.3%) y mejoras en la tasa de conversión (4.2%). Las redes sociales han surgido como la fuente de crecimiento más rápida con un incremento del 28% en el tráfico referido.",
+        "textType": "annotation"
+      }
+    ]
+  }
+}

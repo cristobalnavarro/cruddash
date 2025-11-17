@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard CRUD - Gestión de Elementos Visuales</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/datatable.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Google Charts se cargará automáticamente desde JavaScript -->
+</head>
+<body class="theme-light">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">
+                <i class="fas fa-chart-bar"></i>
+                Dashboard CRUD
+            </h1>
+            <div class="header-controls">
+                <button id="navbarToggleBtn" class="btn btn-secondary" title="Mostrar/Ocultar navbar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button id="clearDashboardBtn" class="btn btn-danger" title="Eliminar todos los elementos">
+                    <i class="fas fa-trash-alt"></i>
+                    Limpiar
+                </button>
+                <button id="saveTemplateBtn" class="btn btn-success" title="Guardar el dashboard actual como plantilla">
+                    <i class="fas fa-save"></i>
+                    Guardar Plantilla
+                </button>
+                <button id="exportBtn" class="btn btn-primary">
+                    <i class="fas fa-download"></i>
+                    Exportar JSON
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+                <button id="importBtn" class="btn btn-secondary">
+                    <i class="fas fa-upload"></i>
+                    Importar JSON
+                </button>
+                <button id="templatesBtn" class="btn btn-info">
+                    <i class="fas fa-layer-group"></i>
+                    Plantillas
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sidebar -->
+        <!-- Navbar Vertical -->
+        <aside class="navbar-vertical" id="navbarVertical">
+            <div class="navbar-header">
+                <h3 class="navbar-title">
+                    <i class="fas fa-bars"></i>
+                    Navegación
+                </h3>
+                <div class="navbar-controls">
+                    <div id="themeToggle" class="theme-toggle" title="Cambiar tema">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <button id="navbarToggle" class="btn btn-icon-sm" title="Ocultar navbar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="navbar-content">
+                <div class="navbar-section">
+                    <div class="navbar-search">
+                        <input type="text" id="navbarSearch" placeholder="Buscar en navbar...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+
+                <div class="navbar-section">
+                    <h4 class="navbar-section-title">
+                        <i class="fas fa-tools"></i>
+                        Gestión
+                    </h4>
+                    <div class="navbar-actions">
+                        <button class="navbar-action-item" id="addCategoryBtn">
+                            <i class="fas fa-folder-plus"></i>
+                            <span>Nueva Categoría</span>
+                        </button>
+                        <button class="navbar-action-item" id="addNavItemBtn">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Nuevo Elemento</span>
+                        </button>
+                        <button class="navbar-action-item" id="navbarExportBtn">
+                            <i class="fas fa-download"></i>
+                            <span>Exportar Navbar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="navbar-section">
+                    <h4 class="navbar-section-title">
+                        <i class="fas fa-plus"></i>
+                        Dashboard
+                    </h4>
+                    <div class="navbar-actions">
+                        <button class="navbar-action-item" id="addChartBtn">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Nuevo Gráfico</span>
+                        </button>
+                        <button class="navbar-action-item" id="addTableBtn">
+                            <i class="fas fa-table"></i>
+                            <span>Nueva Tabla</span>
+                        </button>
+                        <button class="navbar-action-item" id="addDataTableBtn">
+                            <i class="fas fa-database"></i>
+                            <span>Nueva DataTable</span>
+                        </button>
+                        <button class="navbar-action-item" id="addMetricBtn">
+                            <i class="fas fa-calculator"></i>
+                            <span>Nueva Métrica</span>
+                        </button>
+                        <button class="navbar-action-item" id="addTextBtn">
+                            <i class="fas fa-font"></i>
+                            <span>Nuevo Texto</span>
+                        </button>
+                        <button class="navbar-action-item" id="addImageBtn">
+                            <i class="fas fa-image"></i>
+                            <span>Nueva Imagen</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="navbar-section">
+                    <h4 class="navbar-section-title">
+                        <i class="fas fa-list-ul"></i>
+                        Elementos de Navegación
+                    </h4>
+                    <div id="navbarCategories" class="navbar-categories">
+                        <!-- Las categorías se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay para móvil -->
+        <div id="navbarOverlay" class="navbar-overlay"></div>
+
+        <!-- Dashboard Area -->
+        <section class="dashboard">
+            <div class="dashboard-header">
+                <h2 id="dashboardTitle">Mi Dashboard</h2>
+                <p class="dashboard-subtitle">Arrastra y organiza los elementos del dashboard</p>
+            </div>
+            <div id="dashboardGrid" class="dashboard-grid">
+                <!-- Los elementos del dashboard se cargarán dinámicamente -->
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Dashboard Vacío</h3>
+                    <p>Usa las herramientas del panel lateral para agregar elementos a tu dashboard</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Modal para Configuración de Gráfico -->
+    <div id="chartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="chartModalTitle">Nuevo Gráfico</h3>
+                <button class="modal-close" data-modal="chartModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="chartForm">
+                    <div class="form-group">
+                        <label for="chartTitle">Título del Gráfico:</label>
+                        <input type="text" id="chartTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="chartType">Tipo de Gráfico:</label>
+                        <select id="chartType" name="chartType" required>
+                            <option value="line">Líneas</option>
+                            <option value="column">Barras</option>
+                            <option value="pie">Circular</option>
+                            <option value="area">Área</option>
+                            <option value="scatter">Dispersión</option>
+                            <option value="gauge">Indicador</option>
+                            <option value="map">Mapa</option>
+                            <option value="histogram">Histograma</option>
+                            <option value="candlestick">Velas</option>
+                            <option value="sankey">Sankey</option>
+                            <option value="treemap">Treemap</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="chartData">Datos (JSON):</label>
+                        <textarea id="chartData" name="data" rows="8" placeholder="Ejemplo: [[&#39;Mes&#39;, &#39;Ventas&#39;], [&#39;Ene&#39;, 100], [&#39;Feb&#39;, 150], [&#39;Mar&#39;, 120]]"></textarea>
+                        <small class="form-help">Formato: Array de arrays con encabezados y datos</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="chartConfig">Configuración (JSON):</label>
+                        <textarea id="chartConfig" name="config" rows="6" placeholder="Opciones de configuración del gráfico"></textarea>
+                    </div>
+                    
+                    <!-- Sección Tamaño del Elemento -->
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            Tamaño del Elemento
+                        </h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="chartWidth">Ancho:</label>
+                                <div class="range-container">
+                                    <input type="range" id="chartWidth" name="width" min="1" max="12" value="6" class="range-input">
+                                    <span class="range-value">6 columnas</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="chartHeight">Alto:</label>
+                                <div class="range-container">
+                                    <input type="range" id="chartHeight" name="height" min="1" max="8" value="4" class="range-input">
+                                    <span class="range-value">4 filas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="chartModal">Cancelar</button>
+                <button type="submit" form="chartForm" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Configuración de Tabla -->
+    <div id="tableModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="tableModalTitle">Nueva Tabla</h3>
+                <button class="modal-close" data-modal="tableModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="tableForm">
+                    <div class="form-group">
+                        <label for="tableTitle">Título de la Tabla:</label>
+                        <input type="text" id="tableTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tableData">Datos de la Tabla (JSON):</label>
+                        <textarea id="tableData" name="data" rows="8" placeholder="Ejemplo: [[&#39;Nombre&#39;, &#39;Edad&#39;, &#39;País&#39;], [&#39;Juan&#39;, 30, &#39;España&#39;], [&#39;María&#39;, 25, &#39;Francia&#39;]]"></textarea>
+                    </div>
+                    
+                    <!-- Sección Tamaño del Elemento -->
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            Tamaño del Elemento
+                        </h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tableWidth">Ancho:</label>
+                                <div class="range-container">
+                                    <input type="range" id="tableWidth" name="width" min="1" max="12" value="6" class="range-input">
+                                    <span class="range-value">6 columnas</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="tableHeight">Alto:</label>
+                                <div class="range-container">
+                                    <input type="range" id="tableHeight" name="height" min="1" max="8" value="4" class="range-input">
+                                    <span class="range-value">4 filas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="tableModal">Cancelar</button>
+                <button type="submit" form="tableForm" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Configuración de DataTable -->
+    <div id="dataTableModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="dataTableModalTitle">Nueva DataTable</h3>
+                <button class="modal-close" data-modal="dataTableModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="dataTableForm">
+                    <div class="form-group">
+                        <label for="dataTableTitle">Título de la DataTable:</label>
+                        <input type="text" id="dataTableTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dataTableName">Nombre de la Tabla:</label>
+                        <input type="text" id="dataTableName" name="tableName" placeholder="Nombre identificador para la tabla">
+                    </div>
+                    <div class="form-group">
+                        <label for="dataTableData">Datos JSON:</label>
+                        <textarea id="dataTableData" name="data" rows="10" placeholder='Ejemplo: [["Nombre", "Edad", "País"], ["Juan", 30, "España"], ["María", 25, "Francia"]]' required></textarea>
+                        <small class="form-help">Formato: Array de arrays con encabezados en la primera fila</small>
+                    </div>
+                    
+                    <!-- Sección Tamaño del Elemento -->
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            Tamaño del Elemento
+                        </h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dataTableWidth">Ancho:</label>
+                                <div class="range-container">
+                                    <input type="range" id="dataTableWidth" name="width" min="1" max="12" value="12" class="range-input">
+                                    <span class="range-value">12 columnas</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="dataTableHeight">Alto:</label>
+                                <div class="range-container">
+                                    <input type="range" id="dataTableHeight" name="height" min="1" max="8" value="6" class="range-input">
+                                    <span class="range-value">6 filas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="dataTableModal">Cancelar</button>
+                <button type="submit" form="dataTableForm" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Configuración de Métrica -->
+    <div id="metricModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="metricModalTitle">Nueva Métrica</h3>
+                <button class="modal-close" data-modal="metricModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="metricForm">
+                    <div class="form-group">
+                        <label for="metricTitle">Título de la Métrica:</label>
+                        <input type="text" id="metricTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="metricValue">Valor:</label>
+                        <input type="text" id="metricValue" name="value" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="metricUnit">Unidad:</label>
+                        <input type="text" id="metricUnit" name="unit" placeholder="€, %, unidades, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="metricColor">Color:</label>
+                        <input type="color" id="metricColor" name="color" value="#3b82f6">
+                    </div>
+                    <div class="form-group">
+                        <label for="metricIcon">Icono:</label>
+                        <select id="metricIcon" name="icon">
+                            <option value="fas fa-chart-line">Tendencia</option>
+                            <option value="fas fa-users">Usuarios</option>
+                            <option value="fas fa-dollar-sign">Dinero</option>
+                            <option value="fas fa-shopping-cart">Ventas</option>
+                            <option value="fas fa-eye">Visitas</option>
+                            <option value="fas fa-heart">Me gusta</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Sección Tamaño del Elemento -->
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            Tamaño del Elemento
+                        </h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="metricWidth">Ancho:</label>
+                                <div class="range-container">
+                                    <input type="range" id="metricWidth" name="width" min="1" max="12" value="4" class="range-input">
+                                    <span class="range-value">4 columnas</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="metricHeight">Alto:</label>
+                                <div class="range-container">
+                                    <input type="range" id="metricHeight" name="height" min="1" max="8" value="2" class="range-input">
+                                    <span class="range-value">2 filas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="metricModal">Cancelar</button>
+                <button type="submit" form="metricForm" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Configuración de Texto -->
+    <div id="textModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="textModalTitle">Nuevo Texto</h3>
+                <button class="modal-close" data-modal="textModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="textForm">
+                    <div class="form-group">
+                        <label for="textTitle">Título:</label>
+                        <input type="text" id="textTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="textContent">Contenido:</label>
+                        <textarea id="textContent" name="content" rows="6" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="textType">Tipo:</label>
+                        <select id="textType" name="type">
+                            <option value="title">Título</option>
+                            <option value="description">Descripción</option>
+                            <option value="note">Nota</option>
+                            <option value="annotation">Anotación</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Sección Tamaño del Elemento -->
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            Tamaño del Elemento
+                        </h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="textWidth">Ancho:</label>
+                                <div class="range-container">
+                                    <input type="range" id="textWidth" name="width" min="1" max="12" value="8" class="range-input">
+                                    <span class="range-value">8 columnas</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="textHeight">Alto:</label>
+                                <div class="range-container">
+                                    <input type="range" id="textHeight" name="height" min="1" max="8" value="3" class="range-input">
+                                    <span class="range-value">3 filas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="textModal">Cancelar</button>
+                <button type="submit" form="textForm" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Configuración de Imagen -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="imageModalTitle">Nueva Imagen</h3>
+                <button class="modal-close" data-modal="imageModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="imageForm">
+                    <div class="form-group">
+                        <label for="imageTitle">Título:</label>
+                        <input type="text" id="imageTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="imageUrl">URL de la Imagen:</label>
+                        <input type="url" id="imageUrl" name="url" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="imageAlt">Texto Alternativo:</label>
+                        <input type="text" id="imageAlt" name="alt" placeholder="Descripción de la imagen">
+                    </div>
+                    
+                    <!-- Sección Tamaño del Elemento -->
+                    <div class="form-section">
+                        <h4 class="form-section-title">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            Tamaño del Elemento
+                        </h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="imageWidth">Ancho:</label>
+                                <div class="range-container">
+                                    <input type="range" id="imageWidth" name="width" min="1" max="12" value="6" class="range-input">
+                                    <span class="range-value">6 columnas</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="imageHeight">Alto:</label>
+                                <div class="range-container">
+                                    <input type="range" id="imageHeight" name="height" min="1" max="8" value="4" class="range-input">
+                                    <span class="range-value">4 filas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="imageModal">Cancelar</button>
+                <button type="submit" form="imageForm" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Plantillas -->
+    <div id="templatesModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Plantillas Predefinidas</h3>
+                <button class="modal-close" data-modal="templatesModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="templates-grid">
+                    <div class="template-card" data-template="sales">
+                        <h4>Dashboard de Ventas</h4>
+                        <p>Gráficos de ventas, métricas de conversión y tendencias</p>
+                        <button class="btn btn-primary btn-sm">Usar Plantilla</button>
+                    </div>
+                    <div class="template-card" data-template="analytics">
+                        <h4>Dashboard Analytics</h4>
+                        <p>Métricas de usuarios, conversiones y engagement</p>
+                        <button class="btn btn-primary btn-sm">Usar Plantilla</button>
+                    </div>
+                    <div class="template-card" data-template="finance">
+                        <h4>Dashboard Financiero</h4>
+                        <p>Gráficos financieros, KPIs y reportes</p>
+                        <button class="btn btn-primary btn-sm">Usar Plantilla</button>
+                    </div>
+                    <div class="template-card" data-template="database">
+                        <h4>Gestión de Inventario</h4>
+                        <p>Base de datos de productos con DataTables, métricas y control de stock</p>
+                        <button class="btn btn-primary btn-sm">Usar Plantilla</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Confirmación de Eliminación -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>Confirmar Eliminación</h3>
+                <button class="modal-close" data-modal="deleteModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas eliminar este elemento? Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="deleteModal">Cancelar</button>
+                <button type="button" id="confirmDelete" class="btn btn-danger">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Nueva/Editar Categoría -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="categoryModalTitle">Nueva Categoría</h3>
+                <button class="modal-close" data-modal="categoryModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="categoryForm">
+                    <div class="form-group">
+                        <label for="categoryName">Nombre de la Categoría:</label>
+                        <input type="text" id="categoryName" name="name" required placeholder="Ej: Dashboard Principal">
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryIcon">Ícono:</label>
+                        <select id="categoryIcon" name="icon" required>
+                            <option value="fas fa-folder">Carpeta</option>
+                            <option value="fas fa-home">Inicio</option>
+                            <option value="fas fa-chart-bar">Gráficos</option>
+                            <option value="fas fa-cog">Configuración</option>
+                            <option value="fas fa-users">Usuarios</option>
+                            <option value="fas fa-file">Documentos</option>
+                            <option value="fas fa-star">Favoritos</option>
+                            <option value="fas fa-tags">Etiquetas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="categoryExpanded" name="isExpanded" checked>
+                            <span class="checkmark"></span>
+                            Expandir por defecto
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="categoryModal">Cancelar</button>
+                <button type="submit" form="categoryForm" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Nuevo/Editar Elemento de Navbar -->
+    <div id="navItemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="navItemModalTitle">Nuevo Elemento de Navegación</h3>
+                <button class="modal-close" data-modal="navItemModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="navItemForm">
+                    <div class="form-group">
+                        <label for="navItemName">Nombre del Elemento:</label>
+                        <input type="text" id="navItemName" name="name" required placeholder="Ej: Métricas de Ventas">
+                    </div>
+                    <div class="form-group">
+                        <label for="navItemDescription">Descripción (opcional):</label>
+                        <textarea id="navItemDescription" name="description" rows="3" placeholder="Descripción breve del elemento"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="navItemCategory">Categoría:</label>
+                        <select id="navItemCategory" name="categoryId" required>
+                            <!-- Se llenará dinámicamente -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="navItemIcon">Ícono:</label>
+                        <select id="navItemIcon" name="icon" required>
+                            <option value="fas fa-chart-line">Gráfico de Líneas</option>
+                            <option value="fas fa-chart-bar">Gráfico de Barras</option>
+                            <option value="fas fa-chart-pie">Gráfico Circular</option>
+                            <option value="fas fa-table">Tabla</option>
+                            <option value="fas fa-calculator">Calculadora</option>
+                            <option value="fas fa-font">Texto</option>
+                            <option value="fas fa-image">Imagen</option>
+                            <option value="fas fa-external-link">Enlace Externo</option>
+                            <option value="fas fa-link">Enlace</option>
+                            <option value="fas fa-star">Favorito</option>
+                            <option value="fas fa-heart">Corazón</option>
+                            <option value="fas fa-check">Check</option>
+                            <option value="fas fa-info">Información</option>
+                            <option value="fas fa-warning">Advertencia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="navItemType">Tipo de Enlace:</label>
+                        <select id="navItemType" name="type" required>
+                            <option value="dashboard-element">Elemento del Dashboard</option>
+                            <option value="external-link">Enlace Externo</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="dashboardElementGroup">
+                        <label for="navItemTargetId">ID del Elemento del Dashboard:</label>
+                        <input type="text" id="navItemTargetId" name="targetId" placeholder="ID del elemento del dashboard">
+                    </div>
+                    <div class="form-group" id="externalLinkGroup" style="display: none;">
+                        <label for="navItemUrl">URL Externa:</label>
+                        <input type="url" id="navItemUrl" name="url" placeholder="https://ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="navItemColor">Color:</label>
+                        <input type="color" id="navItemColor" name="color" value="#3b82f6">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="navItemModal">Cancelar</button>
+                <button type="submit" form="navItemForm" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input file oculto para importar navbar -->
+    <input type="file" id="navbarImportFile" accept=".json" style="display: none;">
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Cargando...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <!-- jQuery (required for DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <!-- Sistema de Debug y Configuración -->
+    <script src="js/debug-config.js"></script>
+    <!-- Project Scripts -->
+    <script src="js/dashboard-plantillas-fixed.js"></script>
+    <script src="js/navbar.js"></script>
+    <!-- Diagnóstico de plantillas -->
+    <script src="js/diagnostico-plantillas.js"></script>
+</body>
+</html>

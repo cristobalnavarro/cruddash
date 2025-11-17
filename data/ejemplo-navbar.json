@@ -1,0 +1,121 @@
+{
+  "navbar": {
+    "isVisible": true,
+    "categories": [
+      {
+        "id": "cat-dashboard",
+        "name": "Dashboard Principal",
+        "icon": "fas fa-home",
+        "isExpanded": true,
+        "items": [
+          {
+            "id": "nav-ventas-metricas",
+            "name": "Métricas de Ventas",
+            "description": "KPIs principales y métricas de conversión",
+            "icon": "fas fa-chart-line",
+            "type": "dashboard-element",
+            "targetId": "element-ventas",
+            "color": "#3B82F6"
+          },
+          {
+            "id": "nav-analytics-chart",
+            "name": "Gráfico de Analytics",
+            "description": "Análisis de usuarios activos",
+            "icon": "fas fa-chart-bar",
+            "type": "dashboard-element",
+            "targetId": "element-analytics",
+            "color": "#10B981"
+          },
+          {
+            "id": "nav-finance-overview",
+            "name": "Vista Financiera",
+            "description": "Estado de resultados y KPIs",
+            "icon": "fas fa-dollar-sign",
+            "type": "dashboard-element",
+            "targetId": "element-finance",
+            "color": "#F59E0B"
+          },
+          {
+            "id": "nav-performance-table",
+            "name": "Tabla de Rendimiento",
+            "description": "Métricas detalladas de productos",
+            "icon": "fas fa-table",
+            "type": "dashboard-element",
+            "targetId": "element-performance",
+            "color": "#8B5CF6"
+          }
+        ]
+      },
+      {
+        "id": "cat-external",
+        "name": "Enlaces Externos",
+        "icon": "fas fa-external-link-alt",
+        "isExpanded": false,
+        "items": [
+          {
+            "id": "nav-google-analytics",
+            "name": "Google Analytics",
+            "description": "Panel completo de Analytics",
+            "icon": "fas fa-external-link",
+            "type": "external-link",
+            "url": "https://analytics.google.com",
+            "color": "#10B981"
+          },
+          {
+            "id": "nav-google-search",
+            "name": "Google Search Console",
+            "description": "Rendimiento SEO y búsquedas",
+            "icon": "fas fa-search",
+            "type": "external-link",
+            "url": "https://search.google.com/search-console",
+            "color": "#4285F4"
+          },
+          {
+            "id": "nav-github-repo",
+            "name": "GitHub Repository",
+            "description": "Código fuente del proyecto",
+            "icon": "fab fa-github",
+            "type": "external-link",
+            "url": "https://github.com",
+            "color": "#000000"
+          },
+          {
+            "id": "nav-figma-design",
+            "name": "Figma Design System",
+            "description": "Diseño y prototipos UI/UX",
+            "icon": "fab fa-figma",
+            "type": "external-link",
+            "url": "https://figma.com",
+            "color": "#F24E1E"
+          }
+        ]
+      },
+      {
+        "id": "cat-tools",
+        "name": "Herramientas de Desarrollo",
+        "icon": "fas fa-tools",
+        "isExpanded": false,
+        "items": [
+          {
+            "id": "nav-postman-api",
+            "name": "Postman API",
+            "description": "Testing de APIs REST",
+            "icon": "fas fa-code",
+            "type": "external-link",
+            "url": "https://postman.com",
+            "color": "#FF6B35"
+          },
+          {
+            "id": "nav-stack-overflow",
+            "name": "Stack Overflow",
+            "description": "Documentación y soporte técnico",
+            "icon": "fab fa-stack-overflow",
+            "type": "external-link",
+            "url": "https://stackoverflow.com",
+            "color": "#F48024"
+          }
+        ]
+      }
+    ]
+  }
+}
